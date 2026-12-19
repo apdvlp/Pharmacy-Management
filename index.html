@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstraPharma | Operations & Inventory Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Premium Dark SaaS Palette */
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1f293d;
+      --bg-input: #0b101d;
+      
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-medium: rgba(255, 255, 255, 0.12);
+      --border-focus: #38bdf8;
+      
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-glow: rgba(2, 132, 199, 0.25);
+      
+      --accent-teal: #14b8a6;
+      --accent-cyan: #06b6d4;
+      
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.12);
+      
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.12);
+      
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.12);
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 25px rgba(2, 132, 199, 0.15);
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(2, 132, 199, 0.1) 0px, transparent 45%),
+        radial-gradient(at 85% 85%, rgba(20, 184, 166, 0.07) 0px, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Outer Wrapper */
+    .app-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem 1.75rem;
+    }
+
+    /* Header Navbar */
+    header.main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem 1.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    /* Custom Vector Logo */
+    .brand-logo-emblem {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+      position: relative;
+    }
+
+    .brand-logo-emblem::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent);
+      pointer-events: none;
+    }
+
+    .brand-logo-emblem svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-text h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff 30%, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Button Styling */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0369a1);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-medium);
+    }
+
+    .btn-action-stock {
+      background: var(--success-light);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.775rem;
+      border-radius: var(--radius-sm);
+    }
+    .btn-action-stock:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34d399;
+    }
+
+    .btn-action-delete {
+      background: var(--danger-light);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.775rem;
+      border-radius: var(--radius-sm);
+    }
+    .btn-action-delete:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #f87171;
+    }
+
+    /* KPI Metrics Section */
+    .kpi-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card:hover::before {
+      background: linear-gradient(to right, var(--primary), var(--accent-teal));
+    }
+
+    .kpi-content span.label {
+      font-size: 0.775rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-content h2.value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-icon-container {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-cyan { background: rgba(56, 189, 248, 0.12); color: #38bdf8; }
+    .icon-emerald { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+    .icon-amber { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+    .icon-indigo { background: rgba(99, 102, 241, 0.12); color: #818cf8; }
+
+    /* Inventory Section Container */
+    .inventory-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      padding: 1.25rem 1.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .filter-inputs-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      flex: 1;
+      max-width: 760px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-box-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-dim);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.6rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .select-field {
+      padding: 0.65rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .select-field:focus {
+      border-color: var(--border-focus);
+    }
+
+    /* Table Component */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.data-table th {
+      padding: 1rem 1.4rem;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.data-table td {
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr {
+      transition: var(--transition);
+    }
+
+    table.data-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .serial-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      display: inline-block;
+    }
+
+    .med-title {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 0.925rem;
+    }
+
+    .med-generic {
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .batch-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .badge-in-stock {
+      background: var(--success-light);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .badge-in-stock .status-dot { background: #34d399; }
+
+    .badge-low-stock {
+      background: var(--warning-light);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    .badge-low-stock .status-dot { background: #fbbf24; }
+
+    .badge-out-stock {
+      background: var(--danger-light);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .badge-out-stock .status-dot { background: #f87171; }
+
+    .badge-category {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .price-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .action-flex {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 4.5rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 1rem;
+      color: var(--text-dim);
+    }
+
+    .empty-state h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 1.35rem 1.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .close-icon {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .close-icon:hover { color: #ffffff; }
+
+    .modal-body { padding: 1.6rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .full-width { grid-column: span 2; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .modal-footer {
+      padding: 1.25rem 1.6rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.85rem;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Toast Stack */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast-message {
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-success { background: #064e3b; color: #a7f3d0; border: 1px solid #059669; }
+    .toast-error { background: #7f1d1d; color: #fecaca; border: 1px solid #dc2626; }
+
+    @media (max-width: 768px) {
+      .app-wrapper { padding: 1rem; }
+      header.main-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Brand Top Navbar -->
+    <header class="main-header">
+      <div class="brand-box">
+        <!-- Modern Premium Logo -->
+        <div class="brand-logo-emblem">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AstraPharma</h1>
+          <p>Enterprise Operations & Inventory Management</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Register Medicine
+        </button>
+      </div>
+    </header>
+
+    <!-- Executive Metrics Grid -->
+    <section class="kpi-section">
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="label">Total Catalog Products</span>
+          <h2 class="value" id="kpiTotalProducts">0</h2>
+        </div>
+        <div class="kpi-icon-container icon-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="label">Total Units in Stock</span>
+          <h2 class="value" id="kpiTotalUnits">0</h2>
+        </div>
+        <div class="kpi-icon-container icon-indigo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="label">Low Stock Alerts</span>
+          <h2 class="value" id="kpiLowStock">0</h2>
+        </div>
+        <div class="kpi-icon-container icon-amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="label">Total Inventory Value</span>
+          <h2 class="value" id="kpiInventoryValuation">₹0.00</h2>
+        </div>
+        <div class="kpi-icon-container icon-emerald">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <text x="4" y="18" font-size="18" font-weight="bold" fill="currentColor" style="font-family:sans-serif;">₹</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Inventory Section -->
+    <main class="inventory-card">
+      <!-- Search & Filters Toolbar -->
+      <div class="filter-toolbar">
+        <div class="filter-inputs-group">
+          <div class="search-box-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="input-field" placeholder="Search by product name, generic, category, or batch..." />
+          </div>
+
+          <select id="categoryFilter" class="select-field">
+            <option value="ALL">All Categories</option>
+          </select>
+
+          <select id="stockFilter" class="select-field">
+            <option value="ALL">All Stock Levels</option>
+            <option value="IN_STOCK">In Stock (>15)</option>
+            <option value="LOW_STOCK">Low Stock (≤15)</option>
+            <option value="OUT_OF_STOCK">Out of Stock (0)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-secondary" id="refreshBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Medicine & Composition</th>
+              <th>Category</th>
+              <th>Batch No.</th>
+              <th>Stock Status</th>
+              <th>Unit Price (₹)</th>
+              <th>Expiry Date</th>
+              <th>Supplier</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="medicineTableBody">
+            <!-- Dynamic data rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <h3>No Matching Medicines Found</h3>
+        <p>Try refining your search query or add a new medicine record.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Add New Medicine -->
+  <div class="modal-backdrop" id="addMedicineModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Register New Medicine</h3>
+        <button class="close-icon" id="closeAddModalBtn">&times;</button>
+      </div>
+      <form id="addMedicineForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="medName">Brand / Medicine Name *</label>
+              <input type="text" id="medName" required placeholder="e.g., Amoxicillin 500mg" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="genericName">Generic Composition</label>
+              <input type="text" id="genericName" placeholder="e.g., Amoxicillin Trihydrate" />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Antibiotics">Antibiotics</option>
+                <option value="Analgesics">Analgesics (Pain Relievers)</option>
+                <option value="Cardiovascular">Cardiovascular</option>
+                <option value="Antidiabetic">Antidiabetic</option>
+                <option value="Antihistamine">Antihistamine</option>
+                <option value="Gastrointestinal">Gastrointestinal</option>
+                <option value="Vitamins & Minerals">Vitamins & Minerals</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="batchNumber">Batch Number *</label>
+              <input type="text" id="batchNumber" required placeholder="e.g., BTCH-2026-01" />
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Initial Quantity *</label>
+              <input type="number" id="quantity" min="0" required placeholder="e.g., 100" />
+            </div>
+
+            <div class="form-group">
+              <label for="price">Unit Price (₹) *</label>
+              <input type="number" id="price" step="0.01" min="0" required placeholder="e.g., 14.50" />
+            </div>
+
+            <div class="form-group">
+              <label for="expiryDate">Expiry Date *</label>
+              <input type="date" id="expiryDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="supplier">Supplier Name</label>
+              <input type="text" id="supplier" placeholder="e.g., Sun Pharma Ltd" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelAddModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveMedicineBtn">
+            Save Record
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Adjust Stock -->
+  <div class="modal-backdrop" id="adjustStockModal">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Update Stock Quantity</h3>
+        <button class="close-icon" id="closeAdjustModalBtn">&times;</button>
+      </div>
+      <form id="adjustStockForm">
+        <div class="modal-body">
+          <input type="hidden" id="adjustMedicineId" />
+          <p id="adjustMedicineInfo" style="font-weight: 600; color: #ffffff; margin-bottom: 1.25rem; font-size: 0.95rem;"></p>
+          
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="adjustType">Movement Type *</label>
+            <select id="adjustType" required>
+              <option value="dispense">Dispense (Sell / Issue Out)</option>
+              <option value="restock">Restock (Add Units)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="adjustAmount">Quantity Units *</label>
+            <input type="number" id="adjustAmount" min="1" required placeholder="e.g., 10" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelAdjustModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveAdjustBtn">
+            Confirm Movement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /**
+     * AstraPharma ERP Front-End Application Logic
+     */
+    const API_BASE = window.location.protocol.startsWith('http') 
+      ? window.location.origin 
+      : 'http://127.0.0.1:8000';
+
+    let allMedicines = [];
+
+    // DOM Elements
+    const medicineTableBody = document.getElementById('medicineTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const stockFilter = document.getElementById('stockFilter');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    // Add Modal Elements
+    const addMedicineModal = document.getElementById('addMedicineModal');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+    const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
+    const addMedicineForm = document.getElementById('addMedicineForm');
+
+    // Adjust Modal Elements
+    const adjustStockModal = document.getElementById('adjustStockModal');
+    const closeAdjustModalBtn = document.getElementById('closeAdjustModalBtn');
+    const cancelAdjustModalBtn = document.getElementById('cancelAdjustModalBtn');
+    const adjustStockForm = document.getElementById('adjustStockForm');
+    const adjustMedicineId = document.getElementById('adjustMedicineId');
+    const adjustMedicineInfo = document.getElementById('adjustMedicineInfo');
+    const adjustAmount = document.getElementById('adjustAmount');
+    const adjustType = document.getElementById('adjustType');
+
+    // KPI Elements
+    const kpiTotalProducts = document.getElementById('kpiTotalProducts');
+    const kpiTotalUnits = document.getElementById('kpiTotalUnits');
+    const kpiLowStock = document.getElementById('kpiLowStock');
+    const kpiInventoryValuation = document.getElementById('kpiInventoryValuation');
+
+    // Format Currency Helper (Rupee ₹)
+    function formatRupee(amount) {
+      const num = Number(amount || 0);
+      return '₹' + num.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    // Toast Notification System
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast-message toast-${type}`;
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          ${type === 'success' 
+            ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>' 
+            : '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>'}
+        </svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      document.getElementById('toastContainer').appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    // Fetch Medicines from Backend API
+    async function fetchMedicines(query = '') {
+      try {
+        const url = query 
+          ? `${API_BASE}/api/medicines?search=${encodeURIComponent(query)}` 
+          : `${API_BASE}/api/medicines`;
+
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error('Could not retrieve inventory records.');
+        }
+
+        const data = await response.json();
+        allMedicines = data;
+        updateCategoryOptions(data);
+        renderTable();
+        fetchStats();
+      } catch (error) {
+        console.error('Fetch error:', error);
+        showToast(error.message, 'error');
+        medicineTableBody.innerHTML = `
+          <tr>
+            <td colspan="9" style="text-align: center; color: var(--danger); padding: 2.5rem;">
+              Failed to connect to inventory services. Please verify system connection.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    // Fetch KPI Stats
+    async function fetchStats() {
+      try {
+        const response = await fetch(`${API_BASE}/api/stats`);
+        if (!response.ok) return;
+        const stats = await response.json();
+
+        kpiTotalProducts.textContent = stats.total_medicines || 0;
+        kpiTotalUnits.textContent = (stats.total_units || 0).toLocaleString('en-IN');
+        kpiLowStock.textContent = stats.low_stock_count || 0;
+        kpiInventoryValuation.textContent = formatRupee(stats.total_inventory_value || 0);
+      } catch (err) {
+        console.warn('KPI calculation warning:', err);
+      }
+    }
+
+    // Render Table with Serial Numbers (01, 02, 03...)
+    function renderTable() {
+      medicineTableBody.innerHTML = '';
+      
+      const selectedCategory = categoryFilter.value;
+      const selectedStock = stockFilter.value;
+
+      let filtered = allMedicines;
+
+      if (selectedCategory !== 'ALL') {
+        filtered = filtered.filter(i => i.category === selectedCategory);
+      }
+
+      if (selectedStock === 'IN_STOCK') {
+        filtered = filtered.filter(i => i.quantity > 15);
+      } else if (selectedStock === 'LOW_STOCK') {
+        filtered = filtered.filter(i => i.quantity > 0 && i.quantity <= 15);
+      } else if (selectedStock === 'OUT_OF_STOCK') {
+        filtered = filtered.filter(i => i.quantity === 0);
+      }
+
+      if (filtered.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      } else {
+        emptyState.style.display = 'none';
+      }
+
+      const today = new Date();
+
+      filtered.forEach((med, index) => {
+        const tr = document.createElement('tr');
+
+        // Serial Number Format (01, 02, 03...)
+        const serialNo = String(index + 1).padStart(2, '0');
+
+        // Stock Badge Logic
+        let stockBadge = '';
+        if (med.quantity === 0) {
+          stockBadge = '<span class="status-badge badge-out-stock"><span class="status-dot"></span>Out of Stock</span>';
+        } else if (med.quantity <= 15) {
+          stockBadge = `<span class="status-badge badge-low-stock"><span class="status-dot"></span>Low Stock (${med.quantity})</span>`;
+        } else {
+          stockBadge = `<span class="status-badge badge-in-stock"><span class="status-dot"></span>${med.quantity} Units</span>`;
+        }
+
+        // Expiry Date Logic
+        const expiryDateObj = new Date(med.expiry_date);
+        const daysDiff = (expiryDateObj - today) / (1000 * 60 * 60 * 24);
+        let expiryDisplay = med.expiry_date;
+        if (daysDiff < 0) {
+          expiryDisplay = `<span style="color:#f87171;font-weight:600;">${med.expiry_date} (Expired)</span>`;
+        } else if (daysDiff <= 90) {
+          expiryDisplay = `<span style="color:#fbbf24;font-weight:600;">${med.expiry_date} (Soon)</span>`;
+        }
+
+        tr.innerHTML = `
+          <td><span class="serial-badge">#${serialNo}</span></td>
+          <td>
+            <div class="med-title">${escapeHtml(med.name)}</div>
+            <div class="med-generic">${escapeHtml(med.generic_name || '—')}</div>
+          </td>
+          <td><span class="status-badge badge-category">${escapeHtml(med.category)}</span></td>
+          <td><span class="batch-code">${escapeHtml(med.batch_number)}</span></td>
+          <td>${stockBadge}</td>
+          <td class="price-value">${formatRupee(med.price)}</td>
+          <td>${expiryDisplay}</td>
+          <td style="color: var(--text-muted);">${escapeHtml(med.supplier || '—')}</td>
+          <td>
+            <div class="action-flex">
+              <button class="btn btn-action-stock" onclick="openStockModal(${med.id}, '${escapeJs(med.name)}', ${med.quantity})">
+                Stock ±
+              </button>
+              <button class="btn btn-action-delete" onclick="deleteMedicine(${med.id}, '${escapeJs(med.name)}')">
+                Delete
+              </button>
+            </div>
+          </td>
+        `;
+        medicineTableBody.appendChild(tr);
+      });
+    }
+
+    // Populate Category Dropdown
+    function updateCategoryOptions(items) {
+      const categories = [...new Set(items.map(i => i.category))].filter(Boolean);
+      const current = categoryFilter.value;
+      categoryFilter.innerHTML = '<option value="ALL">All Categories</option>';
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if (cat === current) opt.selected = true;
+        categoryFilter.appendChild(opt);
+      });
+    }
+
+    // Handle Add New Medicine
+    async function handleAddMedicine(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveMedicineBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      const payload = {
+        name: document.getElementById('medName').value.trim(),
+        generic_name: document.getElementById('genericName').value.trim() || null,
+        category: document.getElementById('category').value,
+        batch_number: document.getElementById('batchNumber').value.trim(),
+        quantity: parseInt(document.getElementById('quantity').value, 10),
+        price: parseFloat(document.getElementById('price').value),
+        expiry_date: document.getElementById('expiryDate').value,
+        supplier: document.getElementById('supplier').value.trim() || null
+      };
+
+      try {
+        const response = await fetch(`${API_BASE}/api/medicines`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.detail || 'Failed to insert medicine record.');
+        }
+
+        showToast('Medicine registered successfully');
+        addMedicineForm.reset();
+        addMedicineModal.classList.remove('active');
+        fetchMedicines();
+      } catch (error) {
+        showToast(error.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Record';
+      }
+    }
+
+    // Open Adjust Stock Modal
+    function openStockModal(id, name, currentQty) {
+      adjustMedicineId.value = id;
+      adjustMedicineInfo.textContent = `${name} (Current Stock: ${currentQty} units)`;
+      adjustAmount.value = '';
+      adjustStockModal.classList.add('active');
+      adjustAmount.focus();
+    }
+
+    // Handle Adjust Stock
+    async function handleAdjustStock(e) {
+      e.preventDefault();
+      const id = adjustMedicineId.value;
+      const amount = parseInt(adjustAmount.value, 10);
+      const type = adjustType.value;
+
+      if (!id || isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid adjustment quantity.', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveAdjustBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Updating...';
+
+      try {
+        const response = await fetch(`${API_BASE}/api/medicines/${id}/adjust`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount, type })
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.detail || 'Stock adjustment failed.');
+        }
+
+        showToast(result.message || 'Stock updated successfully');
+        adjustStockModal.classList.remove('active');
+        fetchMedicines();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Confirm Movement';
+      }
+    }
+
+    // Delete Record Confirmation
+    async function deleteMedicine(id, name) {
+      if (!confirm(`Are you sure you want to delete "${name}" from inventory?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/medicines/${id}`, {
+          method: 'DELETE'
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.detail || 'Failed to delete record');
+        }
+
+        showToast(result.message || 'Record deleted successfully');
+        fetchMedicines();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    // Escaping Utilities
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // Event Listeners
+    let debounceTimer = null;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        fetchMedicines(e.target.value.trim());
+      }, 250);
+    });
+
+    categoryFilter.addEventListener('change', renderTable);
+    stockFilter.addEventListener('change', renderTable);
+
+    refreshBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categoryFilter.value = 'ALL';
+      stockFilter.value = 'ALL';
+      fetchMedicines();
+      showToast('Inventory reloaded');
+    });
+
+    // Modal Events
+    openAddModalBtn.addEventListener('click', () => {
+      addMedicineModal.classList.add('active');
+      document.getElementById('medName').focus();
+    });
+
+    const closeAddModal = () => addMedicineModal.classList.remove('active');
+    closeAddModalBtn.addEventListener('click', closeAddModal);
+    cancelAddModalBtn.addEventListener('click', closeAddModal);
+    addMedicineForm.addEventListener('submit', handleAddMedicine);
+
+    const closeAdjustModal = () => adjustStockModal.classList.remove('active');
+    closeAdjustModalBtn.addEventListener('click', closeAdjustModal);
+    cancelAdjustModalBtn.addEventListener('click', closeAdjustModal);
+    adjustStockForm.addEventListener('submit', handleAdjustStock);
+
+    window.addEventListener('click', (e) => {
+      if (e.target === addMedicineModal) closeAddModal();
+      if (e.target === adjustStockModal) closeAdjustModal();
+    });
+
+    // Initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchMedicines();
+    });
+  </script>
+</body>
+</html>
